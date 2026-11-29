@@ -1,18 +1,17 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect, createContext } from "react";
 
 import "./Home.css";
-import { createContext } from "react";
 import Timer from "./components/Timer/Timer";
 import TypingArea from "./components/TypingArea/TypingArea";
 import Restart from "./components/TypingArea/Restart/Restart";
 import Stats from "./components/Stats/Stats";
-import { useEffect } from "react";
 import Keymap from "./components/Keymap/Keymap";
 
 export const GlobalContext = createContext();
 
 const Home = () => {
     const [userInputCheck, setUserInputCheck] = useState([]);
+    const isUserInputFocusedRef = useRef(false);
     const [hasStarted, setHasStarted] = useState(false);
     const [hasFinished, setHasFinished] = useState(false);
     const [startingTime, setStartingTime] = useState(5);
@@ -52,6 +51,7 @@ const Home = () => {
             value={{
                 userInputCheck,
                 setUserInputCheck,
+                isUserInputFocusedRef,
                 hasStarted,
                 setHasStarted,
                 setHasFinished,

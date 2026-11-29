@@ -1,9 +1,17 @@
-import { useContext } from "react";
+import { useEffect, useContext } from "react";
 
 import { TypingAreaContext } from "../TypingArea";
+import { GlobalContext } from "../../../Home";
 
 const UserInput = () => {
+    const { isUserInputFocusedRef } = useContext(GlobalContext);
     const { userInput, setUserInput } = useContext(TypingAreaContext);
+
+    useEffect(() => {
+        return () => {
+            isUserInputFocusedRef.current = false;
+        };
+    }, []);
 
     return (
         <textarea
@@ -11,6 +19,8 @@ const UserInput = () => {
             onChange={(e) => {
                 setUserInput(e.target.value);
             }}
+            onFocus={() => (isUserInputFocusedRef.current = true)}
+            onBlur={() => (isUserInputFocusedRef.current = false)}
         />
     );
 };

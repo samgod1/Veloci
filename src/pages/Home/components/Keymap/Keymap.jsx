@@ -46,9 +46,11 @@ const Keymap = () => {
         [{ key: "space", highlighted: false }],
     ]);
 
-    const { hasStarted } = useContext(GlobalContext);
+    const { isUserInputFocusedRef } = useContext(GlobalContext);
 
     function highlightKey(e) {
+        if (!isUserInputFocusedRef.current) return;
+
         const pressedKey = e.key;
 
         const updatedKeys = keys.map((row) => {
@@ -65,6 +67,8 @@ const Keymap = () => {
     }
 
     function removeHighlight(e) {
+        if (!isUserInputFocusedRef.current) return;
+
         const releasedKey = e.key;
 
         const updatedKeys = keys.map((row) => {
@@ -81,21 +85,14 @@ const Keymap = () => {
     }
 
     useEffect(() => {
+        document.addEventListener("keypress", highlightKey);
+        document.addEventListener("keyup", removeHighlight);
+
         return () => {
-            removeEventListener("keypress", highlightKey);
-            removeEventListener("keyup", removeHighlight);
+            document.removeEventListener("keypress", highlightKey);
+            document.removeEventListener("keyup", removeHighlight);
         };
     }, []);
-
-    useEffect(() => {
-        if (hasStarted) {
-            document.addEventListener("keypress", highlightKey);
-            document.addEventListener("keyup", removeHighlight);
-        } else {
-            removeEventListener("keypress", highlightKey);
-            removeEventListener("keyup", removeHighlight);
-        }
-    }, [hasStarted]);
 
     return (
         <div className="keymap">
