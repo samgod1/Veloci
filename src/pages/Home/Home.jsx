@@ -19,6 +19,8 @@ const Home = () => {
     const [wpm, setWpm] = useState(0);
     const [accuracy, setAccuracy] = useState(0);
 
+    const timerIntervalRef = useRef(null);
+
     function calculateWpmAndAccuracy() {
         const totalUserInput = userInputCheck.length;
 
@@ -60,6 +62,7 @@ const Home = () => {
                 setTimer,
                 wpm,
                 accuracy,
+                timerIntervalRef,
             }}
         >
             <main>
@@ -73,6 +76,7 @@ const Home = () => {
                         <Timer />
                         <TypingArea />
                         <Keymap />
+                        <Restart />
                     </>
                 )}
             </main>

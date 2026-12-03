@@ -1,12 +1,16 @@
-import { useRef, useEffect, useContext } from "react";
+import { useEffect, useContext } from "react";
 
 import { GlobalContext } from "../../Home";
 
 const Timer = () => {
-    const { timer, setTimer, hasStarted, setHasStarted, setHasFinished } =
-        useContext(GlobalContext);
-
-    const timerIntervalRef = useRef(null);
+    const {
+        timer,
+        setTimer,
+        hasStarted,
+        setHasStarted,
+        setHasFinished,
+        timerIntervalRef,
+    } = useContext(GlobalContext);
 
     function startTimer() {
         timerIntervalRef.current = setInterval(() => {

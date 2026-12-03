@@ -4,9 +4,15 @@ import { GlobalContext } from "../../../Home";
 
 const Restart = () => {
     const restartImgRef = useRef(null);
+    const restartBtnRef = useRef(null);
 
-    const { setHasFinished, startingTime, setTimer } =
-        useContext(GlobalContext);
+    const {
+        setHasStarted,
+        setHasFinished,
+        startingTime,
+        setTimer,
+        timerIntervalRef,
+    } = useContext(GlobalContext);
 
     function changeRestartImg(color) {
         if (color == "light") {
@@ -16,8 +22,11 @@ const Restart = () => {
     }
 
     function restart() {
+        setHasStarted(false);
         setHasFinished(false);
         setTimer(startingTime);
+        clearInterval(timerIntervalRef.current);
+        restartBtnRef.current.blur();
     }
 
     return (
@@ -26,6 +35,7 @@ const Restart = () => {
             className="restartBtn"
             onFocus={() => changeRestartImg("light")}
             onBlur={() => changeRestartImg("dark")}
+            ref={restartBtnRef}
         >
             <img
                 src="/images/restartDark.svg"
