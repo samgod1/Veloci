@@ -2,7 +2,6 @@ import { useRef, useContext } from "react";
 
 import { typingText } from "../../../../../contants.js";
 import { GlobalContext } from "../../../Home";
-import { useEffect } from "react";
 
 const Restart = () => {
     const restartImgRef = useRef(null);
@@ -12,6 +11,7 @@ const Restart = () => {
         setText,
         setHasStarted,
         setHasFinished,
+        setUserInput,
         setUserInputCheck,
         setPositionOfCaret,
         startingTime,
@@ -39,6 +39,7 @@ const Restart = () => {
         setUserInputCheck([]);
         setPositionOfCaret({ x: 0, y: 0 });
         userInputRef.current.focus();
+        setUserInput("");
     }
 
     return (

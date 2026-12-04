@@ -8,12 +8,11 @@ import { GlobalContext } from "../../Home";
 export const TypingAreaContext = createContext();
 
 const TypingArea = ({ checkUserInput }) => {
-    const { text, hasStarted, setHasStarted, setUserInputCheck } =
+    const { text, hasStarted, setHasStarted, userInput, setUserInputCheck } =
         useContext(GlobalContext);
 
     const [words, setWords] = useState(text.split(/(?<= )/));
     const [letters, setLetters] = useState(text.split(""));
-    const [userInput, setUserInput] = useState("");
     const [currentLine, setCurrentLine] = useState(0);
 
     const charsRef = useRef([]);
@@ -63,8 +62,6 @@ const TypingArea = ({ checkUserInput }) => {
             value={{
                 words,
                 letters,
-                userInput,
-                setUserInput,
                 currentLine,
                 charsRef,
                 prevLetterPositionRef,

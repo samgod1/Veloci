@@ -14,6 +14,7 @@ const Home = () => {
     const [text, setText] = useState(
         typingText[Math.floor(Math.random() * (typingText.length - 1))],
     );
+    const [userInput, setUserInput] = useState("");
     const [userInputCheck, setUserInputCheck] = useState([]);
     const [hasStarted, setHasStarted] = useState(false);
     const [hasFinished, setHasFinished] = useState(false);
@@ -63,6 +64,8 @@ const Home = () => {
             value={{
                 text,
                 setText,
+                userInput,
+                setUserInput,
                 userInputCheck,
                 setUserInputCheck,
                 isUserInputFocusedRef,
