@@ -17,7 +17,7 @@ const Home = () => {
     const [userInputCheck, setUserInputCheck] = useState([]);
     const [hasStarted, setHasStarted] = useState(false);
     const [hasFinished, setHasFinished] = useState(false);
-    const [startingTime, setStartingTime] = useState(5);
+    const [startingTime, setStartingTime] = useState(30);
     const [timer, setTimer] = useState(startingTime);
     const [wpm, setWpm] = useState(0);
     const [accuracy, setAccuracy] = useState(0);
@@ -25,6 +25,7 @@ const Home = () => {
 
     const timerIntervalRef = useRef(null);
     const isUserInputFocusedRef = useRef(false);
+    const userInputRef = useRef(null);
 
     function calculateWpmAndAccuracy() {
         const totalUserInput = userInputCheck.length;
@@ -53,6 +54,10 @@ const Home = () => {
         }
     }, [hasFinished]);
 
+    useEffect(() => {
+        userInputRef.current.focus();
+    }, []);
+
     return (
         <GlobalContext
             value={{
@@ -72,6 +77,7 @@ const Home = () => {
                 positionOfCaret,
                 setPositionOfCaret,
                 timerIntervalRef,
+                userInputRef,
             }}
         >
             <main>

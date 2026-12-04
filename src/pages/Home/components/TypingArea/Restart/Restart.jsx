@@ -17,6 +17,7 @@ const Restart = () => {
         startingTime,
         setTimer,
         timerIntervalRef,
+        userInputRef,
     } = useContext(GlobalContext);
 
     function changeRestartImg(color) {
@@ -37,6 +38,7 @@ const Restart = () => {
         );
         setUserInputCheck([]);
         setPositionOfCaret({ x: 0, y: 0 });
+        userInputRef.current.focus();
     }
 
     return (

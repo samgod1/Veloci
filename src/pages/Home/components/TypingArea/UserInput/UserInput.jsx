@@ -4,7 +4,7 @@ import { TypingAreaContext } from "../TypingArea";
 import { GlobalContext } from "../../../Home";
 
 const UserInput = () => {
-    const { isUserInputFocusedRef } = useContext(GlobalContext);
+    const { isUserInputFocusedRef, userInputRef } = useContext(GlobalContext);
     const { userInput, setUserInput } = useContext(TypingAreaContext);
 
     useEffect(() => {
@@ -21,6 +21,7 @@ const UserInput = () => {
             }}
             onFocus={() => (isUserInputFocusedRef.current = true)}
             onBlur={() => (isUserInputFocusedRef.current = false)}
+            ref={userInputRef}
         />
     );
 };
