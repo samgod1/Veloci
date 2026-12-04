@@ -6,20 +6,25 @@ import TypingArea from "./components/TypingArea/TypingArea";
 import Restart from "./components/TypingArea/Restart/Restart";
 import Stats from "./components/Stats/Stats";
 import Keymap from "./components/Keymap/Keymap";
+import { typingText } from "../../contants.js";
 
 export const GlobalContext = createContext();
 
 const Home = () => {
+    const [text, setText] = useState(
+        typingText[Math.floor(Math.random() * (typingText.length - 1))],
+    );
     const [userInputCheck, setUserInputCheck] = useState([]);
-    const isUserInputFocusedRef = useRef(false);
     const [hasStarted, setHasStarted] = useState(false);
     const [hasFinished, setHasFinished] = useState(false);
     const [startingTime, setStartingTime] = useState(5);
     const [timer, setTimer] = useState(startingTime);
     const [wpm, setWpm] = useState(0);
     const [accuracy, setAccuracy] = useState(0);
+    const [positionOfCaret, setPositionOfCaret] = useState({ x: 0, y: 0 });
 
     const timerIntervalRef = useRef(null);
+    const isUserInputFocusedRef = useRef(false);
 
     function calculateWpmAndAccuracy() {
         const totalUserInput = userInputCheck.length;
@@ -51,6 +56,8 @@ const Home = () => {
     return (
         <GlobalContext
             value={{
+                text,
+                setText,
                 userInputCheck,
                 setUserInputCheck,
                 isUserInputFocusedRef,
@@ -62,6 +69,8 @@ const Home = () => {
                 setTimer,
                 wpm,
                 accuracy,
+                positionOfCaret,
+                setPositionOfCaret,
                 timerIntervalRef,
             }}
         >

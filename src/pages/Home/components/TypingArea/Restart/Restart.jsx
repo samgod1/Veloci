@@ -1,14 +1,19 @@
 import { useRef, useContext } from "react";
 
+import { typingText } from "../../../../../contants.js";
 import { GlobalContext } from "../../../Home";
+import { useEffect } from "react";
 
 const Restart = () => {
     const restartImgRef = useRef(null);
     const restartBtnRef = useRef(null);
 
     const {
+        setText,
         setHasStarted,
         setHasFinished,
+        setUserInputCheck,
+        setPositionOfCaret,
         startingTime,
         setTimer,
         timerIntervalRef,
@@ -27,6 +32,11 @@ const Restart = () => {
         setTimer(startingTime);
         clearInterval(timerIntervalRef.current);
         restartBtnRef.current.blur();
+        setText(
+            typingText[Math.floor(Math.random() * (typingText.length - 1))],
+        );
+        setUserInputCheck([]);
+        setPositionOfCaret({ x: 0, y: 0 });
     }
 
     return (

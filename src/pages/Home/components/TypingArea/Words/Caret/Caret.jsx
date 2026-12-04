@@ -5,16 +5,15 @@ import { GlobalContext } from "../../../../Home";
 import { useEffect } from "react";
 
 const Caret = () => {
-    const [positionOfCaret, setPositionOfCaret] = useState({ x: 0, y: 0 });
-
-    const { hasStarted } = useContext(GlobalContext);
+    const { positionOfCaret, setPositionOfCaret, hasStarted } =
+        useContext(GlobalContext);
     const { userInput, charsRef } = useContext(TypingAreaContext);
 
     function moveCaret() {
-        const activeSpan = charsRef.current[userInput.length];
+        const activeLetter = charsRef.current[userInput.length];
 
-        let x = activeSpan.offsetLeft;
-        let y = activeSpan.offsetTop;
+        let x = activeLetter.offsetLeft;
+        let y = activeLetter.offsetTop;
 
         setPositionOfCaret({ x: x, y: y });
     }

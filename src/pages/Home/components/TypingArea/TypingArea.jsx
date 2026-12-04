@@ -8,9 +8,9 @@ import { GlobalContext } from "../../Home";
 export const TypingAreaContext = createContext();
 
 const TypingArea = ({ checkUserInput }) => {
-    const [text, setText] = useState(
-        "phantom is a 3-day escape room hackathon in philadelphia, from february 12-14, 2027. build creative projects for 50 hours to earn an invite, then spend a long weekend in a venue full of puzzles with everyone else who earned theirs.",
-    );
+    const { text, hasStarted, setHasStarted, setUserInputCheck } =
+        useContext(GlobalContext);
+
     const [words, setWords] = useState(text.split(/(?<= )/));
     const [letters, setLetters] = useState(text.split(""));
     const [userInput, setUserInput] = useState("");
@@ -18,9 +18,6 @@ const TypingArea = ({ checkUserInput }) => {
 
     const charsRef = useRef([]);
     const prevLetterPositionRef = useRef(0);
-
-    const { hasStarted, setHasStarted, setUserInputCheck } =
-        useContext(GlobalContext);
 
     function checkUserInput() {
         // userInputCheck data needs to be calculated every time from scratch maybe fix it in future if it causes performance issues
@@ -55,6 +52,11 @@ const TypingArea = ({ checkUserInput }) => {
         checkUserInput();
         checkCurrentLine();
     }, [userInput]);
+
+    useEffect(() => {
+        setWords(text.split(/(?<= )/));
+        setLetters(text.split(""));
+    }, [text]);
 
     return (
         <TypingAreaContext
