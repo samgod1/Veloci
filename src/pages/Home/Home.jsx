@@ -18,7 +18,7 @@ const Home = () => {
     const [userInputCheck, setUserInputCheck] = useState([]);
     const [hasStarted, setHasStarted] = useState(false);
     const [hasFinished, setHasFinished] = useState(false);
-    const [startingTime, setStartingTime] = useState(30);
+    const [startingTime, setStartingTime] = useState(5);
     const [timer, setTimer] = useState(startingTime);
     const [wpm, setWpm] = useState(0);
     const [accuracy, setAccuracy] = useState(0);
@@ -54,10 +54,6 @@ const Home = () => {
             calculateWpmAndAccuracy();
         }
     }, [hasFinished]);
-
-    useEffect(() => {
-        userInputRef.current.focus();
-    }, []);
 
     return (
         <GlobalContext

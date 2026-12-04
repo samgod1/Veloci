@@ -8,6 +8,8 @@ const UserInput = () => {
         useContext(GlobalContext);
 
     useEffect(() => {
+        userInputRef.current.focus();
+
         return () => {
             isUserInputFocusedRef.current = false;
         };
