@@ -40,7 +40,6 @@ const Restart = () => {
         setPositionOfCaret({ x: 0, y: 0 });
         userInputRef.current?.focus();
         setUserInput("");
-        console.log("hello");
     }
 
     return (

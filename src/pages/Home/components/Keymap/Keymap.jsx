@@ -51,7 +51,7 @@ const Keymap = () => {
     function highlightKey(e) {
         if (document.activeElement !== userInputRef.current) return;
 
-        const pressedKey = e.key;
+        const pressedKey = e.key.toLowerCase();
 
         const updatedKeys = keys.map((row) => {
             return row.map((data) => {
@@ -67,7 +67,7 @@ const Keymap = () => {
     }
 
     function removeHighlight(e) {
-        const releasedKey = e.key;
+        const releasedKey = e.key.toLowerCase();
 
         const updatedKeys = keys.map((row) => {
             return row.map((data) => {
