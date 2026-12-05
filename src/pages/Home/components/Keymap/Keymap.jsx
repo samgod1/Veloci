@@ -46,10 +46,10 @@ const Keymap = () => {
         [{ key: "space", highlighted: false }],
     ]);
 
-    const { isUserInputFocusedRef } = useContext(GlobalContext);
+    const { userInputRef } = useContext(GlobalContext);
 
     function highlightKey(e) {
-        if (!isUserInputFocusedRef.current) return;
+        if (document.activeElement !== userInputRef.current) return;
 
         const pressedKey = e.key;
 
@@ -67,8 +67,6 @@ const Keymap = () => {
     }
 
     function removeHighlight(e) {
-        if (!isUserInputFocusedRef.current) return;
-
         const releasedKey = e.key;
 
         const updatedKeys = keys.map((row) => {

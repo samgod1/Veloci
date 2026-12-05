@@ -25,7 +25,6 @@ const Home = () => {
     const [positionOfCaret, setPositionOfCaret] = useState({ x: 0, y: 0 });
 
     const timerIntervalRef = useRef(null);
-    const isUserInputFocusedRef = useRef(false);
     const userInputRef = useRef(null);
 
     function calculateWpmAndAccuracy() {
@@ -64,7 +63,6 @@ const Home = () => {
                 setUserInput,
                 userInputCheck,
                 setUserInputCheck,
-                isUserInputFocusedRef,
                 hasStarted,
                 setHasStarted,
                 setHasFinished,
