@@ -46,10 +46,17 @@ const Keymap = () => {
         [{ key: "space", highlighted: false }],
     ]);
 
-    const { userInputRef } = useContext(GlobalContext);
+    const { userInputRef, setIsInputBlur } = useContext(GlobalContext);
 
     function highlightKey(e) {
-        if (document.activeElement !== userInputRef.current) return;
+        if (document.activeElement !== userInputRef.current) {
+            if (e.key.toLowerCase() === "f") {
+                setIsInputBlur(false);
+                userInputRef.current.focus();
+                return;
+            }
+            return;
+        }
 
         const pressedKey = e.key.toLowerCase();
 

@@ -16,6 +16,7 @@ const Home = () => {
     );
     const [userInput, setUserInput] = useState("");
     const [userInputCheck, setUserInputCheck] = useState([]);
+    const [isInputBlur, setIsInputBlur] = useState(false);
     const [hasStarted, setHasStarted] = useState(false);
     const [hasFinished, setHasFinished] = useState(false);
     const [startingTime, setStartingTime] = useState(5);
@@ -63,6 +64,8 @@ const Home = () => {
                 setUserInput,
                 userInputCheck,
                 setUserInputCheck,
+                isInputBlur,
+                setIsInputBlur,
                 hasStarted,
                 setHasStarted,
                 setHasFinished,

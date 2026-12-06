@@ -1,10 +1,9 @@
 import { useContext } from "react";
 import { GlobalContext } from "../../../Home";
-import { TypingAreaContext } from "../TypingArea";
 
 const InputBlur = () => {
-    const { userInputRef } = useContext(GlobalContext);
-    const { isInputBlur, setIsInputBlur } = useContext(TypingAreaContext);
+    const { userInputRef, isInputBlur, setIsInputBlur } =
+        useContext(GlobalContext);
 
     return (
         <div
@@ -15,7 +14,7 @@ const InputBlur = () => {
             className="inputBlur"
             style={{ display: isInputBlur ? "flex" : "none" }}
         >
-            Click here or press any key
+            Click here or press "f" key
         </div>
     );
 };

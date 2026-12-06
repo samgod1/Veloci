@@ -21,7 +21,6 @@ const TypingArea = ({ checkUserInput }) => {
     const [words, setWords] = useState(text.split(/(?<= )/));
     const [letters, setLetters] = useState(text.split(""));
     const [currentLine, setCurrentLine] = useState(0);
-    const [isInputBlur, setIsInputBlur] = useState(false);
 
     const charsRef = useRef([]);
     const prevLetterPositionRef = useRef(0);
@@ -72,8 +71,6 @@ const TypingArea = ({ checkUserInput }) => {
                 letters,
                 currentLine,
                 charsRef,
-                isInputBlur,
-                setIsInputBlur,
                 prevLetterPositionRef,
             }}
         >
