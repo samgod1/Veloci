@@ -50,11 +50,6 @@ const Keymap = () => {
 
     function highlightKey(e) {
         if (document.activeElement !== userInputRef.current) {
-            if (e.key.toLowerCase() === "f") {
-                setIsInputBlur(false);
-                userInputRef.current.focus();
-                return;
-            }
             return;
         }
 
@@ -74,6 +69,15 @@ const Keymap = () => {
     }
 
     function removeHighlight(e) {
+        if (
+            document.activeElement !== userInputRef.current &&
+            e.key.toLowerCase() === "f"
+        ) {
+            setIsInputBlur(false);
+            userInputRef.current.focus();
+            return;
+        }
+
         const releasedKey = e.key.toLowerCase();
 
         const updatedKeys = keys.map((row) => {
