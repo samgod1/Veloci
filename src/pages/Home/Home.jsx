@@ -3,7 +3,7 @@ import { useState, useRef, useEffect, createContext } from "react";
 import "./Home.css";
 import Timer from "./components/Timer/Timer";
 import TypingArea from "./components/TypingArea/TypingArea";
-import Restart from "./components/TypingArea/Restart/Restart";
+import Restart from "./components/Restart/Restart.jsx";
 import Stats from "./components/Stats/Stats";
 import Keymap from "./components/Keymap/Keymap";
 import { typingText } from "../../contants.js";

@@ -1,7 +1,7 @@
 import { useRef, useContext } from "react";
 
-import { typingText } from "../../../../../contants.js";
-import { GlobalContext } from "../../../Home";
+import { typingText } from "../../../../contants.js";
+import { GlobalContext } from "../../Home";
 
 const Restart = () => {
     const restartImgRef = useRef(null);
