@@ -100,6 +100,20 @@ main {
             }
         }
     }
+
+    .inputBlur {
+        position: absolute;
+        text-align: center;
+        backdrop-filter: blur(8px);
+        height: 100%;
+        width: 100%;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+    }
 }
 
 @keyframes blinking {

@@ -4,16 +4,24 @@ import { useContext } from "react";
 import UserInput from "./UserInput/UserInput";
 import Words from "./Words/Words";
 import { GlobalContext } from "../../Home";
+import InputBlur from "./InputBlur/InputBlur";
 
 export const TypingAreaContext = createContext();
 
 const TypingArea = ({ checkUserInput }) => {
-    const { text, hasStarted, setHasStarted, userInput, setUserInputCheck } =
-        useContext(GlobalContext);
+    const {
+        text,
+        hasStarted,
+        setHasStarted,
+        userInput,
+        setUserInputCheck,
+        userInputRef,
+    } = useContext(GlobalContext);
 
     const [words, setWords] = useState(text.split(/(?<= )/));
     const [letters, setLetters] = useState(text.split(""));
     const [currentLine, setCurrentLine] = useState(0);
+    const [isInputBlur, setIsInputBlur] = useState(false);
 
     const charsRef = useRef([]);
     const prevLetterPositionRef = useRef(0);
@@ -64,12 +72,15 @@ const TypingArea = ({ checkUserInput }) => {
                 letters,
                 currentLine,
                 charsRef,
+                isInputBlur,
+                setIsInputBlur,
                 prevLetterPositionRef,
             }}
         >
             <div className="wordsWrapper">
                 <Words />
                 <UserInput />
+                <InputBlur />
             </div>
         </TypingAreaContext>
     );
