@@ -19,7 +19,7 @@ const Home = () => {
     const [isInputBlur, setIsInputBlur] = useState(false);
     const [hasStarted, setHasStarted] = useState(false);
     const [hasFinished, setHasFinished] = useState(false);
-    const [startingTime, setStartingTime] = useState(5);
+    const [startingTime, setStartingTime] = useState(30);
     const [timer, setTimer] = useState(startingTime);
     const [wpm, setWpm] = useState(0);
     const [accuracy, setAccuracy] = useState(0);

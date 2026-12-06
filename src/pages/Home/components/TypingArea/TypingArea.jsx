@@ -74,9 +74,11 @@ const TypingArea = ({ checkUserInput }) => {
                 prevLetterPositionRef,
             }}
         >
-            <div className="wordsWrapper">
-                <Words />
-                <UserInput />
+            <div className="typingArea">
+                <div className="wordsWrapper">
+                    <Words />
+                    <UserInput />
+                </div>
                 <InputBlur />
             </div>
         </TypingAreaContext>
