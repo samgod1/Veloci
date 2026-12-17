@@ -1,6 +1,6 @@
 import { useContext } from "react";
 
-import { GlobalContext } from "../../Home";
+import { GlobalContext } from "../../../../context/GlobalContext";
 
 const Stats = () => {
     const { wpm, accuracy } = useContext(GlobalContext);

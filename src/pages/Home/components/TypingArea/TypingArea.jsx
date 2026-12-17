@@ -1,12 +1,10 @@
-import { useState, useRef, useEffect, createContext } from "react";
-import { useContext } from "react";
+import { useState, useRef, useEffect, useContext } from "react";
 
 import UserInput from "./UserInput/UserInput";
 import Words from "./Words/Words";
-import { GlobalContext } from "../../Home";
+import { GlobalContext } from "../../../../context/GlobalContext";
 import InputBlur from "./InputBlur/InputBlur";
-
-export const TypingAreaContext = createContext();
+import { TypingAreaContext } from "../../../../context/TypingAreaContext";
 
 const TypingArea = ({ checkUserInput }) => {
     const {
@@ -18,12 +16,14 @@ const TypingArea = ({ checkUserInput }) => {
         userInputRef,
     } = useContext(GlobalContext);
 
-    const [words, setWords] = useState(text.split(/(?<= )/));
-    const [letters, setLetters] = useState(text.split(""));
-    const [currentLine, setCurrentLine] = useState(0);
-
-    const charsRef = useRef([]);
-    const prevLetterPositionRef = useRef(0);
+    const {
+        setWords,
+        letters,
+        setLetters,
+        setCurrentLine,
+        charsRef,
+        prevLetterPositionRef,
+    } = useContext(TypingAreaContext);
 
     function checkUserInput() {
         // userInputCheck data needs to be calculated every time from scratch maybe fix it in future if it causes performance issues
@@ -65,23 +65,13 @@ const TypingArea = ({ checkUserInput }) => {
     }, [text]);
 
     return (
-        <TypingAreaContext
-            value={{
-                words,
-                letters,
-                currentLine,
-                charsRef,
-                prevLetterPositionRef,
-            }}
-        >
-            <div className="typingArea">
-                <div className="wordsWrapper">
-                    <Words />
-                    <UserInput />
-                </div>
-                <InputBlur />
+        <div className="typingArea">
+            <div className="wordsWrapper">
+                <Words />
+                <UserInput />
             </div>
-        </TypingAreaContext>
+            <InputBlur />
+        </div>
     );
 };
 

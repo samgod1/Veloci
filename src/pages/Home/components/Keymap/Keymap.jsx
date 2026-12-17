@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useContext } from "react";
 
-import { GlobalContext } from "../../Home";
+import { GlobalContext } from "../../../../context/GlobalContext";
 
 const Keymap = () => {
     const [keys, setKeys] = useState([

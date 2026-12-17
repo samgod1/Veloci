@@ -1,7 +1,7 @@
 import { useContext } from "react";
 
-import { GlobalContext } from "../../../../../Home";
-import { TypingAreaContext } from "../../../TypingArea";
+import { GlobalContext } from "../../../../../../../context/GlobalContext";
+import { TypingAreaContext } from "../../../../../../../context/TypingAreaContext";
 
 const Letter = ({ letter, globalIndexOfLetter }) => {
     const { userInputCheck } = useContext(GlobalContext);

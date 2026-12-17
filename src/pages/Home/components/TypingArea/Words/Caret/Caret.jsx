@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
 
-import { TypingAreaContext } from "../../TypingArea";
-import { GlobalContext } from "../../../../Home";
+import { TypingAreaContext } from "../../../../../../context/TypingAreaContext";
+import { GlobalContext } from "../../../../../../context/GlobalContext";
 import { useEffect } from "react";
 
 const Caret = () => {

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, createContext } from "react";
+import { useContext } from "react";
 
 import "./Home.css";
 import Timer from "./components/Timer/Timer";
@@ -6,27 +6,12 @@ import TypingArea from "./components/TypingArea/TypingArea";
 import Restart from "./components/Restart/Restart.jsx";
 import Stats from "./components/Stats/Stats";
 import Keymap from "./components/Keymap/Keymap";
-import { typingText } from "../../contants.js";
-
-export const GlobalContext = createContext();
+import { GlobalContext } from "../../context/GlobalContext.jsx";
+import TypingAreaContextProvider from "../../context/TypingAreaContext.jsx";
 
 const Home = () => {
-    const [text, setText] = useState(
-        typingText[Math.floor(Math.random() * (typingText.length - 1))],
-    );
-    const [userInput, setUserInput] = useState("");
-    const [userInputCheck, setUserInputCheck] = useState([]);
-    const [isInputBlur, setIsInputBlur] = useState(false);
-    const [hasStarted, setHasStarted] = useState(false);
-    const [hasFinished, setHasFinished] = useState(false);
-    const [startingTime, setStartingTime] = useState(30);
-    const [timer, setTimer] = useState(startingTime);
-    const [wpm, setWpm] = useState(0);
-    const [accuracy, setAccuracy] = useState(0);
-    const [positionOfCaret, setPositionOfCaret] = useState({ x: 0, y: 0 });
-
-    const timerIntervalRef = useRef(null);
-    const userInputRef = useRef(null);
+    const { hasFinished, userInputCheck, setWpm, setAccuracy } =
+        useContext(GlobalContext);
 
     function calculateWpmAndAccuracy() {
         const totalUserInput = userInputCheck.length;
@@ -56,46 +41,23 @@ const Home = () => {
     }, [hasFinished]);
 
     return (
-        <GlobalContext
-            value={{
-                text,
-                setText,
-                userInput,
-                setUserInput,
-                userInputCheck,
-                setUserInputCheck,
-                isInputBlur,
-                setIsInputBlur,
-                hasStarted,
-                setHasStarted,
-                setHasFinished,
-                startingTime,
-                timer,
-                setTimer,
-                wpm,
-                accuracy,
-                positionOfCaret,
-                setPositionOfCaret,
-                timerIntervalRef,
-                userInputRef,
-            }}
-        >
-            <main>
-                {hasFinished ? (
-                    <>
-                        <Stats />
-                        <Restart />
-                    </>
-                ) : (
-                    <>
-                        <Timer />
+        <main>
+            {hasFinished ? (
+                <>
+                    <Stats />
+                    <Restart />
+                </>
+            ) : (
+                <>
+                    <Timer />
+                    <TypingAreaContextProvider>
                         <TypingArea />
-                        <Keymap />
-                        <Restart />
-                    </>
-                )}
-            </main>
-        </GlobalContext>
+                    </TypingAreaContextProvider>
+                    <Keymap />
+                    <Restart />
+                </>
+            )}
+        </main>
     );
 };
 

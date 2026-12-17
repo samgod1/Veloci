@@ -1,7 +1,6 @@
 import { useEffect, useContext } from "react";
 
-import { TypingAreaContext } from "../TypingArea";
-import { GlobalContext } from "../../../Home";
+import { GlobalContext } from "../../../../../context/GlobalContext";
 
 const UserInput = () => {
     const { userInputRef, userInput, setUserInput, setIsInputBlur } =

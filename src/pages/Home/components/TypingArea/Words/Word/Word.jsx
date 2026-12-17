@@ -1,6 +1,6 @@
 import { useContext } from "react";
 
-import { TypingAreaContext } from "../../TypingArea";
+import { TypingAreaContext } from "../../../../../../context/TypingAreaContext";
 import Letter from "./Letter/Letter";
 
 const Word = ({ word, wordIndex }) => {

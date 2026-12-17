@@ -1,6 +1,6 @@
 import { useEffect, useContext } from "react";
 
-import { GlobalContext } from "../../Home";
+import { GlobalContext } from "../../../../context/GlobalContext";
 
 const Timer = () => {
     const {

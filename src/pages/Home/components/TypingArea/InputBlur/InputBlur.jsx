@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { GlobalContext } from "../../../Home";
+import { GlobalContext } from "../../../../../context/GlobalContext";
 
 const InputBlur = () => {
     const { userInputRef, isInputBlur, setIsInputBlur } =

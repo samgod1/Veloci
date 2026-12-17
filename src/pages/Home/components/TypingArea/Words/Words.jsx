@@ -1,6 +1,6 @@
 import { useContext } from "react";
 
-import { TypingAreaContext } from "../TypingArea";
+import { TypingAreaContext } from "../../../../../context/TypingAreaContext";
 import Caret from "./Caret/Caret";
 import Word from "./Word/Word";
 
