@@ -37,7 +37,7 @@ const SoloMode = () => {
     }, [hasFinished]);
 
     return (
-        <main>
+        <main className="soloModePage">
             {hasFinished ? (
                 <>
                     <Stats />

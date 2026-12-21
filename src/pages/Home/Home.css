@@ -1,2 +1,23 @@
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
+
+.homePage {
+    background-color: var(--c-background);
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .cards {
+        display: flex;
+        gap: 1rem;
+
+        a {
+            color: var(--c-text);
+            text-decoration: none;
+            background-color: var(--c-background-light);
+            width: 20rem;
+            height: 25rem;
+        }
+    }
+}

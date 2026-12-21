@@ -1,16 +1,22 @@
-import { useContext } from "react";
+import { Link } from "react-router";
 
 import "./Home.css";
 
 const Home = () => {
     return (
-        <div className="home">
+        <main className="homePage">
             <div className="cards">
-                <div className="soloMode"></div>
-                <div className="againstFriendMode"></div>
-                <div className="onlineMode"></div>
+                <Link className="soloMode" to={"/solo"}>
+                    Solo Mode
+                </Link>
+                <Link className="versusMode" to={"/versus"}>
+                    Versus Mode
+                </Link>
+                <Link className="onlineMode" to={"/online"}>
+                    Online Mode
+                </Link>
             </div>
-        </div>
+        </main>
     );
 };
 
