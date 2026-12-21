@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useContext } from "react";
 
-import { GlobalContext } from "../../../../context/GlobalContext";
+import { SoloModeContext } from "../../../../context/SoloModeContext";
 
 const Keymap = () => {
     const [keys, setKeys] = useState([
@@ -46,7 +46,7 @@ const Keymap = () => {
         [{ key: "space", highlighted: false }],
     ]);
 
-    const { userInputRef, setIsInputBlur } = useContext(GlobalContext);
+    const { userInputRef, setIsInputBlur } = useContext(SoloModeContext);
 
     function highlightKey(e) {
         if (document.activeElement !== userInputRef.current) {

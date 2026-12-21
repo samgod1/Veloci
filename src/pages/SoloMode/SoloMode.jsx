@@ -1,0 +1,59 @@
+import { useEffect, useContext } from "react";
+
+import { Keymap, Restart, Stats, Timer, TypingArea } from "./components";
+import { SoloModeContext } from "../../context/SoloModeContext";
+import TypingAreaContextProvider from "../../context/TypingAreaContext";
+
+const SoloMode = () => {
+    const { hasFinished, userInputCheck, setWpm, setAccuracy, startingTime } =
+        useContext(SoloModeContext);
+
+    function calculateWpmAndAccuracy() {
+        const totalUserInput = userInputCheck.length;
+
+        if (totalUserInput === 0) return;
+
+        const correct_letters_typed = userInputCheck.reduce(
+            (acc, currentValue) => {
+                return acc + currentValue;
+            },
+        );
+        const incorrect_letters_typed = userInputCheck.reduce(
+            (acc, currentValue) => {
+                return currentValue == 0 ? acc + 1 : acc;
+            },
+            0,
+        );
+
+        setWpm(Math.floor((correct_letters_typed / 5) * (60 / startingTime)));
+        setAccuracy(Math.floor((correct_letters_typed / totalUserInput) * 100));
+    }
+
+    useEffect(() => {
+        if (hasFinished) {
+            calculateWpmAndAccuracy();
+        }
+    }, [hasFinished]);
+
+    return (
+        <main>
+            {hasFinished ? (
+                <>
+                    <Stats />
+                    <Restart />
+                </>
+            ) : (
+                <>
+                    <Timer />
+                    <TypingAreaContextProvider>
+                        <TypingArea />
+                    </TypingAreaContextProvider>
+                    <Keymap />
+                    <Restart />
+                </>
+            )}
+        </main>
+    );
+};
+
+export default SoloMode;

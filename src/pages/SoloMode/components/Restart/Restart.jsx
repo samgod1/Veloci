@@ -1,7 +1,7 @@
 import { useRef, useContext } from "react";
 
 import { typingText } from "../../../../contants.js";
-import { GlobalContext } from "../../../../context/GlobalContext.jsx";
+import { SoloModeContext } from "../../../../context/SoloModeContext.jsx";
 
 const Restart = () => {
     const restartImgRef = useRef(null);
@@ -18,7 +18,7 @@ const Restart = () => {
         setTimer,
         timerIntervalRef,
         userInputRef,
-    } = useContext(GlobalContext);
+    } = useContext(SoloModeContext);
 
     function changeRestartImg(color) {
         if (color == "light") {

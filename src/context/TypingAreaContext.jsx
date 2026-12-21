@@ -1,11 +1,11 @@
 import { useState, useRef, createContext, useContext } from "react";
 
-import { GlobalContext } from "./GlobalContext";
+import { SoloModeContext } from "./SoloModeContext";
 
 export const TypingAreaContext = createContext();
 
 const TypingAreaContextProvider = ({ children }) => {
-    const { text } = useContext(GlobalContext);
+    const { text } = useContext(SoloModeContext);
 
     const [words, setWords] = useState(text.split(/(?<= )/));
     const [letters, setLetters] = useState(text.split(""));

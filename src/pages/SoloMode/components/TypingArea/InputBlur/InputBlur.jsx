@@ -1,9 +1,9 @@
 import { useContext } from "react";
-import { GlobalContext } from "../../../../../context/GlobalContext";
+import { SoloModeContext } from "../../../../../context/SoloModeContext";
 
 const InputBlur = () => {
     const { userInputRef, isInputBlur, setIsInputBlur } =
-        useContext(GlobalContext);
+        useContext(SoloModeContext);
 
     return (
         <div

@@ -2,9 +2,9 @@ import { useState, useRef, createContext } from "react";
 
 import { typingText } from "../contants";
 
-export const GlobalContext = createContext();
+export const SoloModeContext = createContext();
 
-const GlobalContextProvider = ({ children }) => {
+const SoloModeContextProvider = ({ children }) => {
     const [text, setText] = useState(
         typingText[Math.floor(Math.random() * (typingText.length - 1))],
     );
@@ -13,7 +13,7 @@ const GlobalContextProvider = ({ children }) => {
     const [isInputBlur, setIsInputBlur] = useState(false);
     const [hasStarted, setHasStarted] = useState(false);
     const [hasFinished, setHasFinished] = useState(false);
-    const [startingTime, setStartingTime] = useState(30);
+    const [startingTime, setStartingTime] = useState(5);
     const [timer, setTimer] = useState(startingTime);
     const [wpm, setWpm] = useState(0);
     const [accuracy, setAccuracy] = useState(0);
@@ -23,7 +23,7 @@ const GlobalContextProvider = ({ children }) => {
     const userInputRef = useRef(null);
 
     return (
-        <GlobalContext.Provider
+        <SoloModeContext
             value={{
                 text,
                 setText,
@@ -51,8 +51,8 @@ const GlobalContextProvider = ({ children }) => {
             }}
         >
             {children}
-        </GlobalContext.Provider>
+        </SoloModeContext>
     );
 };
 
-export default GlobalContextProvider;
+export default SoloModeContextProvider;

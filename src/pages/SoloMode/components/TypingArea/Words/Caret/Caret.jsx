@@ -1,12 +1,12 @@
 import { useState, useContext } from "react";
 
 import { TypingAreaContext } from "../../../../../../context/TypingAreaContext";
-import { GlobalContext } from "../../../../../../context/GlobalContext";
+import { SoloModeContext } from "../../../../../../context/SoloModeContext";
 import { useEffect } from "react";
 
 const Caret = () => {
     const { positionOfCaret, setPositionOfCaret, hasStarted, userInput } =
-        useContext(GlobalContext);
+        useContext(SoloModeContext);
     const { charsRef } = useContext(TypingAreaContext);
 
     function moveCaret() {

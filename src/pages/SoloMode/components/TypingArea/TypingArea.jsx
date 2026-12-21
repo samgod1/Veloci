@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useContext } from "react";
 
 import UserInput from "./UserInput/UserInput";
 import Words from "./Words/Words";
-import { GlobalContext } from "../../../../context/GlobalContext";
+import { SoloModeContext } from "../../../../context/SoloModeContext";
 import InputBlur from "./InputBlur/InputBlur";
 import { TypingAreaContext } from "../../../../context/TypingAreaContext";
 
@@ -14,7 +14,7 @@ const TypingArea = ({ checkUserInput }) => {
         userInput,
         setUserInputCheck,
         userInputRef,
-    } = useContext(GlobalContext);
+    } = useContext(SoloModeContext);
 
     const {
         setWords,

@@ -1,9 +1,9 @@
 import { useContext } from "react";
 
-import { GlobalContext } from "../../../../context/GlobalContext";
+import { SoloModeContext } from "../../../../context/SoloModeContext";
 
 const Stats = () => {
-    const { wpm, accuracy } = useContext(GlobalContext);
+    const { wpm, accuracy } = useContext(SoloModeContext);
 
     return (
         <div className="stats">

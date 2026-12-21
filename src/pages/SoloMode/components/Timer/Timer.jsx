@@ -1,6 +1,6 @@
 import { useEffect, useContext } from "react";
 
-import { GlobalContext } from "../../../../context/GlobalContext";
+import { SoloModeContext } from "../../../../context/SoloModeContext";
 
 const Timer = () => {
     const {
@@ -10,7 +10,7 @@ const Timer = () => {
         setHasStarted,
         setHasFinished,
         timerIntervalRef,
-    } = useContext(GlobalContext);
+    } = useContext(SoloModeContext);
 
     function startTimer() {
         timerIntervalRef.current = setInterval(() => {

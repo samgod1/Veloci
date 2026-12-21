@@ -1,10 +1,10 @@
 import { useEffect, useContext } from "react";
 
-import { GlobalContext } from "../../../../../context/GlobalContext";
+import { SoloModeContext } from "../../../../../context/SoloModeContext";
 
 const UserInput = () => {
     const { userInputRef, userInput, setUserInput, setIsInputBlur } =
-        useContext(GlobalContext);
+        useContext(SoloModeContext);
 
     useEffect(() => {
         userInputRef.current.focus();

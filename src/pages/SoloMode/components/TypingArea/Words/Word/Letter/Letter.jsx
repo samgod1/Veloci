@@ -1,10 +1,10 @@
 import { useContext } from "react";
 
-import { GlobalContext } from "../../../../../../../context/GlobalContext";
+import { SoloModeContext } from "../../../../../../../context/SoloModeContext";
 import { TypingAreaContext } from "../../../../../../../context/TypingAreaContext";
 
 const Letter = ({ letter, globalIndexOfLetter }) => {
-    const { userInputCheck } = useContext(GlobalContext);
+    const { userInputCheck } = useContext(SoloModeContext);
     const { charsRef } = useContext(TypingAreaContext);
 
     if (userInputCheck[globalIndexOfLetter] === undefined)
