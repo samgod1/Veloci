@@ -3,6 +3,7 @@ import { useEffect, useContext } from "react";
 import { Keymap, Restart, Stats, Timer, TypingArea } from "./components";
 import { SoloModeContext } from "../../context/SoloModeContext";
 import TypingAreaContextProvider from "../../context/TypingAreaContext";
+import "./SoloMode.css";
 
 const SoloMode = () => {
     const { hasFinished, userInputCheck, setWpm, setAccuracy, startingTime } =
