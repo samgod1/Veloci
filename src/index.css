@@ -4,6 +4,11 @@
     box-sizing: border-box;
 }
 
+button {
+    background: none;
+    border: none;
+}
+
 :root {
     --c-background: #242038;
     --c-background-muted: #353044;
