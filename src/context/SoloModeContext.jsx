@@ -13,8 +13,8 @@ const SoloModeContextProvider = ({ children }) => {
     const [isInputBlur, setIsInputBlur] = useState(false);
     const [hasStarted, setHasStarted] = useState(false);
     const [hasFinished, setHasFinished] = useState(false);
-    const [startingTime, setStartingTime] = useState(5);
-    const [timer, setTimer] = useState(startingTime);
+    const [timer, setTimer] = useState(30);
+    const [selectedTimer, setSelectedTimer] = useState(30);
     const [wpm, setWpm] = useState(0);
     const [accuracy, setAccuracy] = useState(0);
     const [positionOfCaret, setPositionOfCaret] = useState({ x: 0, y: 0 });
@@ -37,7 +37,8 @@ const SoloModeContextProvider = ({ children }) => {
                 setHasStarted,
                 hasFinished,
                 setHasFinished,
-                startingTime,
+                selectedTimer,
+                setSelectedTimer,
                 timer,
                 setTimer,
                 wpm,

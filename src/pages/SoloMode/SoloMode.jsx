@@ -13,7 +13,7 @@ import TypingAreaContextProvider from "../../context/TypingAreaContext";
 import "./SoloMode.css";
 
 const SoloMode = () => {
-    const { hasFinished, userInputCheck, setWpm, setAccuracy, startingTime } =
+    const { hasFinished, userInputCheck, setWpm, setAccuracy, selectedTimer } =
         useContext(SoloModeContext);
 
     function calculateWpmAndAccuracy() {
@@ -33,7 +33,7 @@ const SoloMode = () => {
             0,
         );
 
-        setWpm(Math.floor((correct_letters_typed / 5) * (60 / startingTime)));
+        setWpm(Math.floor((correct_letters_typed / 5) * (60 / selectedTimer)));
         setAccuracy(Math.floor((correct_letters_typed / totalUserInput) * 100));
     }
 

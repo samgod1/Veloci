@@ -4,9 +4,9 @@ import { SoloModeContext } from "../../../../context/SoloModeContext";
 
 const TimerOptions = () => {
     const options = [15, 30, 45];
-    const [selectedTimer, setSelectedTimer] = useState(options[1]);
 
-    const { setTimer } = useContext(SoloModeContext);
+    const { setTimer, selectedTimer, setSelectedTimer } =
+        useContext(SoloModeContext);
 
     return (
         <div className="timerOptions">

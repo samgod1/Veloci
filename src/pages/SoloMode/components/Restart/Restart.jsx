@@ -14,7 +14,7 @@ const Restart = () => {
         setUserInput,
         setUserInputCheck,
         setPositionOfCaret,
-        startingTime,
+        selectedTimer,
         setTimer,
         timerIntervalRef,
         userInputRef,
@@ -30,7 +30,7 @@ const Restart = () => {
     function restart() {
         setHasStarted(false);
         setHasFinished(false);
-        setTimer(startingTime);
+        setTimer(selectedTimer);
         clearInterval(timerIntervalRef.current);
         restartBtnRef.current.blur();
         setText(
