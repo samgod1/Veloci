@@ -2,6 +2,8 @@ import { useState, useRef, useEffect, useContext } from "react";
 
 import { SoloModeContext } from "../../../../context/SoloModeContext";
 
+let sound = new Audio("/sound_effects/pdo.mp3");
+
 const Keymap = () => {
     const [keys, setKeys] = useState([
         [
@@ -45,8 +47,13 @@ const Keymap = () => {
         ],
         [{ key: "space", highlighted: false }],
     ]);
+    const keyPressSoundRef = useRef(null);
 
     const { userInputRef, setIsInputBlur } = useContext(SoloModeContext);
+
+    function playSoundEffect() {
+        sound.cloneNode().play();
+    }
 
     function highlightKey(e) {
         if (document.activeElement !== userInputRef.current) {
@@ -64,6 +71,8 @@ const Keymap = () => {
                 }
             });
         });
+
+        playSoundEffect();
 
         setKeys(updatedKeys);
     }
@@ -130,6 +139,7 @@ const Keymap = () => {
                     </div>
                 );
             })}
+            <audio src="/sound_effects/mks.mov" ref={keyPressSoundRef}></audio>
         </div>
     );
 };
