@@ -12,7 +12,7 @@
         display: flex;
         gap: 1rem;
 
-        a {
+        .card {
             color: var(--c-text);
             text-decoration: none;
             background-color: var(--c-background-light);

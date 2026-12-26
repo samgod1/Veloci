@@ -1,6 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 
-import { Home, SoloMode } from "./pages/index.js";
+import { Home, SoloMode, VersusMode } from "./pages/index.js";
 import SoloModeContextProvider from "./context/SoloModeContext.jsx";
 import "./App.css";
 
@@ -16,6 +16,10 @@ let router = createBrowserRouter([
                 <SoloMode />
             </SoloModeContextProvider>
         ),
+    },
+    {
+        path: "/versus/:id",
+        element: <VersusMode />,
     },
 ]);
 
